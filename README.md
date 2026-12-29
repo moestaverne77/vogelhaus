@@ -13,7 +13,7 @@ Alles läuft **lokal auf dem Pi**, ohne Cloud-Konto und ohne Abo.
 ## Schnellstart
 
 ```bash
-git clone https://github.com/DEIN-NAME/vogelhaus.git
+git clone https://github.com/moestaverne77/vogelhaus.git
 cd vogelhaus
 ./install.sh                              # Pakete, Python-Umgebung, Modelle, Dienste
 nano config.json                          # Kamera eintragen

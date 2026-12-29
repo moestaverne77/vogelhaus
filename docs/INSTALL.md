@@ -9,7 +9,7 @@
 ## 2. Programm holen und installieren
 ```bash
 sudo apt-get install -y git
-git clone https://github.com/DEIN-NAME/vogelhaus.git
+git clone https://github.com/moestaverne77/vogelhaus.git
 cd vogelhaus
 ./install.sh
 ```
