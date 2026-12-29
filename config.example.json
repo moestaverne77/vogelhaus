@@ -1,0 +1,17 @@
+{
+  "camera": {
+    "name": "Vogelhaus",
+    "url": "rtsp://BENUTZER:KENNWORT@192.168.1.50:554/stream1",
+    "sub_url": "",
+    "analysis_stream": "main",
+    "analysis_fps": 3
+  },
+  "location": { "lat": 51.05, "lon": 13.74 },
+  "night": { "pause": true },
+  "storage": { "clips": true, "clip_keep_days": 14 },
+  "web": {
+    "host": "127.0.0.1",
+    "port": 8120,
+    "password": ""
+  }
+}

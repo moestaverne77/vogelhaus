@@ -1,0 +1,18 @@
+[Unit]
+Description=Vogelhaus - Weboberflaeche
+After=network.target
+
+[Service]
+User=@USER@
+WorkingDirectory=@DIR@
+ExecStart=@DIR@/venv/bin/python -m vogelhaus.web
+Restart=always
+RestartSec=5
+# Haertung: die Weboberflaeche braucht nur Lesezugriff auf das Programm und Schreibzugriff auf data/
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=@DIR@/data
+
+[Install]
+WantedBy=multi-user.target

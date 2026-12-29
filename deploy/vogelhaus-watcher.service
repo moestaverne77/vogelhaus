@@ -1,0 +1,15 @@
+[Unit]
+Description=Vogelhaus - Erkennung (Kamera, Vogel, Art)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=@USER@
+WorkingDirectory=@DIR@
+ExecStart=@DIR@/venv/bin/python -m vogelhaus.watcher
+Restart=always
+RestartSec=10
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+numpy
+opencv-python-headless
+onnxruntime
+onnx            # nur fuer scripts/get_models.py (Modell vorbereiten)
+flask
+requests

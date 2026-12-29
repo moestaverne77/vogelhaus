@@ -1,0 +1,10 @@
+config.json
+data/
+logs/
+venv/
+models/*.onnx
+models/birdtrace_classes.json
+models/birdtrace_THIRD_PARTY_NOTICES.txt
+__pycache__/
+*.pyc
+*.bak*

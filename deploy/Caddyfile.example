@@ -1,0 +1,40 @@
+# Vogelhaus hinter Caddy - Beispiele fuer den Zugriff von aussen (siehe docs/INTERNET.md).
+# Voraussetzungen: Domain (z. B. DynDNS) zeigt auf deinen Router, Router leitet Port 80 UND 443 auf den Pi weiter, Caddy ist installiert (https://caddyserver.com/docs/install).
+# In config.json setzen:  "web": { "password_hash": "...", "secure_cookies": true, "trusted_proxies": 1 }   (Hash erzeugen: venv/bin/python -m vogelhaus.passwd)
+
+# ---- Variante A: eigene (Sub-)Domain ------------------------------------------------------------------------------------------------
+vogel.example.org {
+    encode zstd gzip
+
+    header {
+        Strict-Transport-Security "max-age=31536000"
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy same-origin
+        -Server
+    }
+
+    # Optional 1: nur bestimmte Netze zulassen (z. B. Familie/Freunde/VPN) - alles andere bekommt 403
+    # @fremd not remote_ip 203.0.113.0/24 198.51.100.7
+    # respond @fremd 403
+
+    # Optional 2: zusaetzliche Anmeldung durch Caddy VOR der App (Hash erzeugen: caddy hash-password)
+    # basic_auth {
+    #     familie JDJhJDE0JE...
+    # }
+
+    reverse_proxy 127.0.0.1:8120
+    log {
+        output file /var/log/caddy/vogelhaus.log
+    }
+}
+
+# ---- Variante B: Unterpfad einer bestehenden Domain (https://meine.domain/vogel/) -----------------------------------------------------
+# meine.domain {
+#     handle /vogel* {
+#         uri strip_prefix /vogel
+#         reverse_proxy 127.0.0.1:8120 {
+#             header_up X-Forwarded-Prefix /vogel
+#         }
+#     }
+# }
